@@ -12,7 +12,8 @@ import {
 // import { CameraAltIcon } from "@mui/icons-material";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { VisuallyHiddenInput } from "../components/styles/StyledComponent";
-import useInputValidation from "6pp";
+import { useFileHandler, useInputValidation } from "6pp";
+import { usernameValidator } from "../utils/Validator";
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -22,9 +23,12 @@ const Login = () => {
 
   // For sign up form
   const name = useInputValidation("");
-  const signUpUsername = useInputValidation("");
+  const signUpUsername = useInputValidation("", usernameValidator);
   const signUpPassword = useInputValidation("");
   const bio = useInputValidation("");
+
+  //avatar
+  const avatar = useFileHandler("single");
 
   const toggleLogin = () => setIsLogin(!isLogin);
   return (
@@ -107,6 +111,7 @@ const Login = () => {
               <Stack position={"relative"} width={"10rem"} margin={"0 auto"}>
                 <Avatar
                   sx={{ width: "10rem", height: "10rem", objectFit: "contain" }}
+                  src={avatar.preview}
                 />
                 <IconButton
                   aria-label=""
@@ -122,7 +127,10 @@ const Login = () => {
                   component="label"
                 >
                   <CameraAltIcon />
-                  <VisuallyHiddenInput type="file" />
+                  <VisuallyHiddenInput
+                    type="file"
+                    onChange={avatar.changeHandler}
+                  />
                 </IconButton>
               </Stack>
               <TextField
@@ -155,6 +163,12 @@ const Login = () => {
                 value={signUpUsername.value}
                 onChange={signUpUsername.changeHandler}
               />
+
+              {signUpUsername.error && (
+                <Typography color="error" variant="caption">
+                  {signUpUsername.error}
+                </Typography>
+              )}
               <TextField
                 required
                 fullWidth

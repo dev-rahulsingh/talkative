@@ -30,6 +30,15 @@ const Login = () => {
   //avatar
   const avatar = useFileHandler("single");
 
+  // Handlers
+  const handleLogin = (e) => {
+    e.preventDefault();
+    // Implement login logic here
+  };
+  const handleSignup = (e) => {
+    e.preventDefault();
+    // Implement signup logic here
+  };
   const toggleLogin = () => setIsLogin(!isLogin);
   return (
     <Container
@@ -57,7 +66,10 @@ const Login = () => {
             <Typography variant="h5" style={{ textAlign: "center" }}>
               Login
             </Typography>
-            <form style={{ width: "100%", marginTop: "1rem" }}>
+            <form
+              style={{ width: "100%", marginTop: "1rem" }}
+              onSubmit={handleLogin}
+            >
               <TextField
                 required
                 fullWidth
@@ -107,7 +119,10 @@ const Login = () => {
             <Typography variant="h5" style={{ textAlign: "center" }}>
               Sign Up
             </Typography>
-            <form style={{ width: "100%", marginTop: "1rem" }}>
+            <form
+              style={{ width: "100%", marginTop: "1rem" }}
+              onSubmit={handleSignup}
+            >
               <Stack position={"relative"} width={"10rem"} margin={"0 auto"}>
                 <Avatar
                   sx={{ width: "10rem", height: "10rem", objectFit: "contain" }}
@@ -133,6 +148,19 @@ const Login = () => {
                   />
                 </IconButton>
               </Stack>
+
+              {/* avatar error */}
+              {avatar.error && (
+                <Typography
+                  color="error"
+                  variant="caption"
+                  m={"1rem auto"}
+                  width={"fit-content"}
+                  display={"block"}
+                >
+                  {avatar.error}
+                </Typography>
+              )}
               <TextField
                 required
                 fullWidth
@@ -163,7 +191,7 @@ const Login = () => {
                 value={signUpUsername.value}
                 onChange={signUpUsername.changeHandler}
               />
-
+              {/* Display username validation error */}
               {signUpUsername.error && (
                 <Typography color="error" variant="caption">
                   {signUpUsername.error}

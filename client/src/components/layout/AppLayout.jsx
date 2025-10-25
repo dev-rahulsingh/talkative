@@ -13,20 +13,20 @@ const AppLayout = () => (WrappedComponent) => {
         <Grid container height={"calc(100vh - 4rem)"}>
           <Grid
             size={{ md: 4, lg: 3 }}
-            sx={{ display: { xs: "none", md: "block" }, bgcolor: "green" }}
+            sx={{ display: { xs: "none", md: "block" } }}
           >
             Left Sidebar
           </Grid>
 
           {/* Main Content */}
-          <Grid size={{ xs: 12, sm: 8, md: 4, lg: 6 }} sx={{ bgcolor: "blue" }}>
+          <Grid size={{ xs: 12, sm: 8, md: 4, lg: 6 }}>
             <WrappedComponent {...props} />
           </Grid>
 
           {/* Right Sidebar */}
           <Grid
             size={{ md: 4, lg: 3 }}
-            sx={{ display: { xs: "none", md: "block" }, bgcolor: "green" }}
+            sx={{ display: { xs: "none", md: "block" } }}
           >
             Right Sidebar
           </Grid>

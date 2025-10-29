@@ -2,6 +2,8 @@ import React from "react";
 import Header from "./Header";
 import Title from "../shared/Title";
 import Grid from "@mui/material/Grid";
+import ChatList from "../dialogs/ChatList";
+import { SampleChats } from "../../constants/sampleData";
 
 const AppLayout = () => (WrappedComponent) => {
   return (props) => {
@@ -15,7 +17,7 @@ const AppLayout = () => (WrappedComponent) => {
             size={{ md: 4, lg: 3 }}
             sx={{ display: { xs: "none", md: "block" } }}
           >
-            Left Sidebar
+            <ChatList chats={SampleChats} chatID={"1"} />
           </Grid>
 
           {/* Main Content */}

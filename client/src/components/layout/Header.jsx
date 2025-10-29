@@ -12,6 +12,7 @@ import AddIcon from "@mui/icons-material/Add";
 import Tooltip from "@mui/material/Tooltip";
 import GroupIcon from "@mui/icons-material/Group";
 import LogoutIcon from "@mui/icons-material/Logout";
+import { Backdrop } from "@mui/material";
 
 const LazySearchBar = lazy(() => import("../dialogs/SearchBar"));
 const NewGroupDialog = lazy(() => import("../dialogs/NewGroup"));
@@ -87,14 +88,14 @@ const Header = () => {
 
       {/* search bar appearance  */}
       {isSearch && (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<Backdrop open={true} />}>
           <LazySearchBar open={isSearch} setOpen={setIsSearch} />
         </Suspense>
       )}
 
       {/* new group dialog appearance */}
       {isGroup && (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<Backdrop open={true} />}>
           <NewGroupDialog open={isGroup} setOpen={setIsGroup} />
         </Suspense>
       )}

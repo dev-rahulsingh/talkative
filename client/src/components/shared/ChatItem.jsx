@@ -34,8 +34,9 @@ const ChatItem = ({
 
         <Stack>
           <Typography> {name} </Typography>
+
           {newMessageAlert && (
-            <Typography>{newMessageAlert.count} New Message</Typography>
+            <Typography>{newMessageAlert} New Message</Typography>
           )}
         </Stack>
 
@@ -47,7 +48,7 @@ const ChatItem = ({
               borderRadius: "50%",
               backgroundColor: "green",
               position: "absolute",
-              top: "-50%",
+              top: "50%",
               right: "1rem",
               transform: "translateY(-50%)",
             }}

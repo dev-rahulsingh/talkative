@@ -7,7 +7,7 @@ const ChatList = ({
   chats = [],
   chatID,
   onlineusers = [],
-  newMessageAlert = [{ chatID, count: 0 }],
+  newMessageAlert = [{ chatID, count: null }],
   handleDeleteChat,
 }) => {
   return (
@@ -18,9 +18,9 @@ const ChatList = ({
           ({ chatID }) => chatID === _id
         )
           ? newMessageAlert.find((msg) => msg.chatID === _id).count
-          : 0;
+          : null;
 
-        const isOnline = member.some((m) => onlineusers.includes(m));
+        const isOnline = member?.some((m) => onlineusers.includes(m));
         return (
           <ChatItem
             index={i}

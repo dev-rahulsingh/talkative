@@ -1,6 +1,7 @@
 import React, { memo } from "react";
 import { StyledLink } from "../styles/StyledComponent";
 import { Box, Stack, Typography } from "@mui/material";
+import AvatarCard from "./AvatarCard";
 
 const ChatItem = ({
   avatar = [],
@@ -30,7 +31,7 @@ const ChatItem = ({
           position: "relative",
         }}
       >
-        {/* {Avatar Card} */}
+        <AvatarCard avatar={avatar} index={index} />
 
         <Stack>
           <Typography> {name} </Typography>
